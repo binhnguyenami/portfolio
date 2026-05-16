@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@theme{--font-sans:'Inter',system-ui,sans-serif;--font-mono:'JetBrains Mono',monospace}
+html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;background:#06080f;overflow-x:hidden}
+
+/* ═══ GRADIENT TEXT — animated, strong ═══ */
+.gt{background:linear-gradient(135deg,#e0e7ff,#a5b4fc,#c084fc,#f0abfc,#93c5fd);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gx 6s ease infinite}
+@keyframes gx{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ═══ SHIMMER TEXT ═══ */
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:shim 4s ease-in-out infinite}
+@keyframes shim{0%{left:-100%}100%{left:200%}}
+
+/* ═══ GRADIENT BAR — animated ═══ */
+.gbar{background:linear-gradient(90deg,#6366f1,#8b5cf6,#d946ef,#6366f1);background-size:200% 100%;animation:gx 4s ease infinite}
+
+/* ═══ SCROLL PROGRESS ═══ */
+.spb{background:linear-gradient(90deg,#6366f1,#a78bfa,#d946ef);transform-origin:left;opacity:.8}
+
+/* ═══ MESH ORBS — strong but smooth ═══ */
+@keyframes m1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-50px) scale(1.08)}66%{transform:translate(-30px,30px) scale(.95)}}
+@keyframes m2{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,40px) scale(1.1)}}
+.o1{animation:m1 18s ease-in-out infinite}.o2{animation:m1 22s ease-in-out infinite reverse}.o3{animation:m2 15s ease-in-out infinite}
+
+/* ═══ DOT GRID ═══ */
+.dgrid{background-image:radial-gradient(rgba(99,102,241,.04) 1px,transparent 1px);background-size:30px 30px}
+
+/* ═══ NOISE GRAIN ═══ */
+.noise::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:128px}
+
+/* ═══ CURSOR GLOW ═══ */
+.cg{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.06) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left .2s ease-out,top .2s ease-out}
+
+/* ═══ CARD — glass + glow border ═══ */
+.gc{position:relative;border-radius:20px;overflow:hidden;background:rgba(12,15,25,.75);backdrop-filter:blur(20px);border:1px solid rgba(148,163,184,.05);transition:border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.22,1,.36,1)}
+.gc:hover{border-color:rgba(139,92,246,.18);box-shadow:0 0 60px rgba(99,102,241,.08),0 24px 48px -12px rgba(0,0,0,.4);transform:translateY(-4px)}
+
+/* ═══ TOOL CARD — premium depth ═══ */
+.tc{position:relative;border-radius:16px;padding:20px 24px;background:linear-gradient(135deg,rgba(99,102,241,.04),rgba(139,92,246,.02));border:1px solid rgba(148,163,184,.06);transition:all .35s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.tc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(139,92,246,.06));opacity:0;transition:opacity .35s}
+.tc:hover{border-color:rgba(139,92,246,.25);transform:translateY(-3px);box-shadow:0 8px 32px rgba(99,102,241,.1)}
+.tc:hover::before{opacity:1}
+
+/* ═══ BROWSER CHROME ═══ */
+.bch{border-radius:16px;overflow:hidden;border:1px solid rgba(148,163,184,.06);background:rgba(12,15,25,.8);backdrop-filter:blur(12px);transition:border-color .4s,box-shadow .4s}
+.bch:hover{border-color:rgba(139,92,246,.12);box-shadow:0 0 40px rgba(99,102,241,.06)}
+
+/* ═══ REVEAL — spring ═══ */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+.d5{transition-delay:.35s}.d6{transition-delay:.42s}.d7{transition-delay:.49s}.d8{transition-delay:.56s}
+
+/* ═══ MAGNETIC BTN ═══ */
+.mb{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+
+/* ═══ BTN GLOW ═══ */
+.bg:hover{box-shadow:0 0 28px rgba(99,102,241,.3),0 8px 24px -8px rgba(99,102,241,.35)}
+
+/* ═══ LIVE PULSE ═══ */
+@keyframes lp{0%,100%{box-shadow:0 0 6px rgba(52,211,153,.15)}50%{box-shadow:0 0 16px rgba(52,211,153,.3)}}
+.lp{animation:lp 3s ease-in-out infinite}
+
+/* ═══ BLINK ═══ */
+@keyframes bk{0%,100%{opacity:1}50%{opacity:0}}.bk{animation:bk 1s step-end infinite}
+
+/* ═══ CANVAS ═══ */
+.ptc{position:absolute;inset:0;z-index:0}
+
+/* ═══ SECTION LINE ═══ */
+.sl{height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.08) 30%,rgba(99,102,241,.08) 70%,transparent)}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:#06080f}::-webkit-scrollbar-thumb{background:rgba(139,92,246,.12);border-radius:2px}
+
+/* ═══ GRADIENT RING ═══ */
+@property --ring-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ring-spin{to{--ring-angle:360deg}}
+.grad-ring{
+  position:absolute;width:420px;height:420px;border-radius:50%;
+  background:conic-gradient(from var(--ring-angle),transparent 0%,rgba(99,102,241,.12) 25%,transparent 50%,rgba(139,92,246,.12) 75%,transparent 100%);
+  animation:ring-spin 8s linear infinite;
+  filter:blur(40px);pointer-events:none;
+}
+
